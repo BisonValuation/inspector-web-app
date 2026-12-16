@@ -6,8 +6,8 @@ from .models import Bid, Job, Inspector
 
 class JobApiTests(TestCase):
     def setUp(self):
-        self.user = get_user_model().objects.create_user(username='job-owner', email='job-owner@example.com')
-        self.other = get_user_model().objects.create_user(username='job-other', email='job-other@example.com')
+        self.user = get_user_model().objects.create_user(is_superuser=True, username='job-owner', email='job-owner@example.com')
+        self.other = get_user_model().objects.create_user(is_superuser=True, username='job-other', email='job-other@example.com')
         self.client.force_login(self.user)
         self.bid = Bid.objects.create(
             owner=self.user, name='Contact', businessName='Example', appraisalType='Business Valuation (BV)',

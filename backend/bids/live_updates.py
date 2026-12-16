@@ -35,7 +35,7 @@ def job_events(request):
         inspector = get_object_or_404(Inspector, user=request.user, is_active=True)
         filters = {'inspector_id': inspector.pk}
     else:
-        if request.user.email.casefold() != 'admin@email.com':
+        if not request.user.is_superuser:
             return JsonResponse({'error': 'Admin access required.'}, status=403)
         filters = {'owner_id': request.user.pk}
     return stream_response(request, lambda: list(Job.objects.filter(**filters).order_by('pk').values_list('pk', 'revision', 'status')), 'jobs-changed', filters.get('inspector_id'))
@@ -92,6 +92,6 @@ def message_events(request):
         return JsonResponse({'error': 'Sign in required.'}, status=401)
     from .message_views import conversation
     inspector = conversation(request, request.GET.get('inspectorId'))
-    if not request.path.startswith('/api/inspector/') and request.user.email.casefold() != 'admin@email.com':
+    if not request.path.startswith('/api/inspector/') and not request.user.is_superuser:
         return JsonResponse({'error': 'Admin access required.'}, status=403)
     return stream_response(request, lambda: list(Message.objects.filter(inspector=inspector).order_by('-pk').values_list('pk', flat=True)[:1]), 'messages-changed', inspector.pk if request.path.startswith('/api/inspector/') else None)

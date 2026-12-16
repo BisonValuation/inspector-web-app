@@ -14,7 +14,7 @@ class JobDocumentsTests(TestCase):
     def test_job_owner_can_reopen_pdfs_and_email_history(self):
         with TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media):
             users = get_user_model()
-            owner = users.objects.create_user(username='documents-owner', email='admin@email.com')
+            owner = users.objects.create_user(username='documents-owner', email='owner@example.com', is_superuser=True)
             bid = Bid.objects.create(owner=owner, businessName='Example')
             bid.agreement.save('engagement.pdf', ContentFile(b'%PDF-original'))
             job = Job.objects.create(owner=owner, source_bid=bid)

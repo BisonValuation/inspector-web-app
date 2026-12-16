@@ -7,7 +7,7 @@ from bids.models import Inspector, Bid, Job
 class ParallelAppSessionsTests(TransactionTestCase):
     def setUp(self):
         User = get_user_model()
-        self.admin = User.objects.create_user(username='parallel-admin', email='admin@email.com', password='Admin-Strong-4882!')
+        self.admin = User.objects.create_user(username='parallel-admin', email='owner@example.com', is_superuser=True, password='Admin-Strong-4882!')
         self.user = User.objects.create_user(username='parallel-inspector', email='parallel@example.com', password='Inspector-Strong-4882!')
         self.inspector = Inspector.objects.create(owner=self.admin, user=self.user, name='Inspector', email=self.user.email)
         self.browser = Client(enforce_csrf_checks=True)

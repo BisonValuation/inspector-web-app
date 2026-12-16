@@ -6,7 +6,7 @@ from .models import Bid
 
 class BidImportTests(TestCase):
     def setUp(self):
-        self.client.force_login(get_user_model().objects.create_user(username='import-owner'))
+        self.client.force_login(get_user_model().objects.create_user(is_superuser=True, username='import-owner'))
 
     def upload(self, rows):
         return self.client.post('/api/bids/import/', data=json.dumps({'bids': rows}), content_type='application/json')

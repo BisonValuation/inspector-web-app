@@ -13,7 +13,7 @@ def notifications_for(request):
     inspector_app = request.path.startswith('/api/inspector/')
     if inspector_app:
         get_object_or_404(Inspector, user=request.user, is_active=True)
-    elif request.user.email.casefold() != 'admin@email.com':
+    elif not request.user.is_superuser:
         return None
     return Notification.objects.filter(recipient=request.user, realm='inspector' if inspector_app else 'admin')
 

@@ -9,7 +9,7 @@ from bids.models import Bid
 
 class SampleBidTests(TestCase):
     def test_samples_are_visible_to_their_owner_and_seeding_preserves_changes(self):
-        users = [get_user_model().objects.create_user(username=name, email=f"{name}@example.com", password="sample-pass") for name in ("first", "second")]
+        users = [get_user_model().objects.create_user(is_superuser=True, username=name, email=f"{name}@example.com", password="sample-pass") for name in ("first", "second")]
         call_command("seed_bids", stdout=StringIO())
         self.assertEqual(Bid.objects.count(), 6)
         for user in users:

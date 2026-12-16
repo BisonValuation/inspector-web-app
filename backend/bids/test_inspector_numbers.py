@@ -5,7 +5,7 @@ from .inspector_views import serialize_inspector
 
 class InspectorNumberTests(TestCase):
     def setUp(self):
-        self.admin = get_user_model().objects.create_user(username='number-admin', email='admin@email.com')
+        self.admin = get_user_model().objects.create_user(username='number-admin', email='owner@example.com', is_superuser=True)
 
     def test_numbering_starts_at_10001_and_keeps_internal_ids_separate(self):
         first = Inspector.objects.create(owner=self.admin, name='First', email='first@example.com')

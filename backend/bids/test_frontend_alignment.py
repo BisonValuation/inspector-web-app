@@ -11,7 +11,7 @@ from .tier_rates import default_tier_tables
 
 class FrontendAlignmentTests(TestCase):
     def setUp(self):
-        self.user = get_user_model().objects.create_user(username='alignment', email='admin@email.com')
+        self.user = get_user_model().objects.create_user(username='alignment', email='owner@example.com', is_superuser=True)
         self.client.force_login(self.user)
         self.values = dict(bidAmount='306', name='Contact', businessName='Example', totalInspectedItems=10, totalNonInspectedItems=2, inspectionRate='10', appraisalRate='20', nonAppraisalRate='3')
 

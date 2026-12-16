@@ -9,8 +9,8 @@ from .calculation import default_rules, validate_rules, calculate_total, TYPES
 
 class BidSettingsTests(TestCase):
     def setUp(self):
-        self.user = get_user_model().objects.create_user(username='settings-owner', email='settings-owner@example.com')
-        self.other = get_user_model().objects.create_user(username='settings-other', email='settings-other@example.com')
+        self.user = get_user_model().objects.create_user(is_superuser=True, username='settings-owner', email='settings-owner@example.com')
+        self.other = get_user_model().objects.create_user(is_superuser=True, username='settings-other', email='settings-other@example.com')
         self.client.force_login(self.user)
         self.inspector = Inspector.objects.create(owner=self.user, name='Inspector', email='inspector@example.com')
         self.payload = {'name': 'Contact', 'businessName': 'Example', 'appraisalType': TYPES[0], 'inspectorId': self.inspector.pk, 'bidAmount': '1000', 'discount': '50', 'rush': False}

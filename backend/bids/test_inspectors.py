@@ -20,7 +20,7 @@ class InspectorDirectoryTests(TestCase):
         self.assertFalse(Inspector.objects.filter(email='failed@example.com').exists())
 
     def setUp(self):
-        self.user = get_user_model().objects.create_user(username='inspect-owner', email='inspect-owner@example.com')
+        self.user = get_user_model().objects.create_user(is_superuser=True, username='inspect-owner', email='inspect-owner@example.com')
         self.other = get_user_model().objects.create_user(username='inspect-other', email='inspect-other@example.com')
         self.client.force_login(self.user)
         self.near = Inspector.objects.create(owner=self.user, name='Near', email='near@example.com', zipCode='10001')

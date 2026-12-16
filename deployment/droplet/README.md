@@ -62,8 +62,19 @@ docker compose ps
 ```
 
 For a fresh install, create the app's admin account with
-`docker compose exec backend python manage.py createsuperuser --email admin@email.com`.
-The current admin app grants access to that email address.
+`docker compose exec backend python manage.py createsuperuser --email colin@bisonvaluation.com`.
+The admin app requires an active Django superuser. Review existing superusers before rollout.
+
+For the existing installation, back up the database and build the new backend.
+Run this once before restarting the service. It requires the original active
+superuser (admin@email.com) and an unused target address. Enter the new
+password twice at the prompts. The account ID and owned records stay unchanged.
+
+```sh
+docker compose build backend
+docker compose run --rm --no-deps backend python manage.py transfer_admin
+docker compose up -d --wait backend
+```
 
 ## Verify before cutover
 

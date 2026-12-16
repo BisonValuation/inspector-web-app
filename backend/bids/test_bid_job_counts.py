@@ -7,7 +7,7 @@ from .models import Bid, Job, Inspector
 class BidJobCountTests(TestCase):
     def setUp(self):
         User = get_user_model()
-        self.admin = User.objects.create_user(username='count-admin', email='admin@email.com')
+        self.admin = User.objects.create_user(username='count-admin', email='owner@example.com', is_superuser=True)
         self.user = User.objects.create_user(username='count-inspector', email='counts@example.com')
         self.inspector = Inspector.objects.create(owner=self.admin, user=self.user, email=self.user.email, name='Inspector')
         self.bid = Bid.objects.create(owner=self.admin, businessName='Counts', appraisalType='Business Valuation (BV)', totalInspectedItems=3, totalNonInspectedItems=2, inspectionRate=25, appraisalRate=45, nonAppraisalRate=10, bidAmount=1000)

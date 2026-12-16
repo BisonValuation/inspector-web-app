@@ -8,7 +8,7 @@ from .models import Notification, Bid, Job, Inspector
 class NotificationTests(TransactionTestCase):
     def setUp(self):
         User = get_user_model()
-        self.admin = User.objects.create_user(username='notice-admin', email='admin@email.com')
+        self.admin = User.objects.create_user(username='notice-admin', email='owner@example.com', is_superuser=True)
         self.user = User.objects.create_user(username='notice-inspector', email='notice@example.com')
         self.other = User.objects.create_user(username='notice-other', email='notice-other@example.com')
         self.inspector = Inspector.objects.create(owner=self.admin, user=self.user, name='Inspector', email=self.user.email)

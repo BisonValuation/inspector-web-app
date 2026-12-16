@@ -17,7 +17,7 @@ class ItemPhotoTests(TestCase):
         self.addCleanup(self.media.cleanup)
         self.addCleanup(self.settings_override.disable)
         User = get_user_model()
-        self.admin = User.objects.create_user(username='photo-admin', email='admin@email.com')
+        self.admin = User.objects.create_user(username='photo-admin', email='owner@example.com', is_superuser=True)
         self.user = User.objects.create_user(username='photo-inspector', email='photos@example.com')
         inspector = Inspector.objects.create(owner=self.admin, user=self.user, name='Inspector', email=self.user.email)
         bid = Bid.objects.create(owner=self.admin, businessName='Photo test', appraisalType='Business Valuation (BV)')

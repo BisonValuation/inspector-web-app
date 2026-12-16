@@ -10,7 +10,7 @@ from .models import Inspector, Message
 class MessagingTests(TransactionTestCase):
     def setUp(self):
         User = get_user_model()
-        self.admin = User.objects.create_user(username='chat-admin', email='admin@email.com')
+        self.admin = User.objects.create_user(username='chat-admin', email='owner@example.com', is_superuser=True)
         self.user = User.objects.create_user(username='chat-inspector', email='chat@example.com')
         self.other = User.objects.create_user(username='chat-other', email='other-chat@example.com')
         self.inspector = Inspector.objects.create(owner=self.admin, user=self.user, name='Chat inspector', email=self.user.email)

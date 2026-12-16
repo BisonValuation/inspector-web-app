@@ -7,7 +7,7 @@ from .models import Bid, Job, Inspector
 class ReviewWorkflowTests(TestCase):
     def setUp(self):
         User = get_user_model()
-        self.admin = User.objects.create_user(username='review-admin', email='admin@email.com')
+        self.admin = User.objects.create_user(username='review-admin', email='owner@example.com', is_superuser=True)
         self.inspector_user = User.objects.create_user(username='review-inspector', email='review@example.com')
         self.inspector = Inspector.objects.create(owner=self.admin, user=self.inspector_user, name='Inspector', email=self.inspector_user.email)
         bid = Bid.objects.create(owner=self.admin, appraisalType='Business Valuation (BV)', businessName='Review test')

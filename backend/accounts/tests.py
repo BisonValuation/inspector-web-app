@@ -27,6 +27,7 @@ class AuthenticationTests(TestCase):
         self.old_password = "Old-Passphrase!97"
         self.new_password = "New-Passphrase!83"
         self.user = get_user_model().objects.create_user(
+            is_superuser=True,
             username="avery", email="avery@example.com", password=self.old_password,
         )
 

@@ -12,7 +12,7 @@ from .models import Inspector
 @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend', INSPECTOR_FRONTEND_URL='https://inspectors.example.com')
 class InvitationDeliveryTests(TestCase):
     def setUp(self):
-        self.admin = get_user_model().objects.create_user(username='invite-admin', email='admin@email.com')
+        self.admin = get_user_model().objects.create_user(username='invite-admin', email='owner@example.com', is_superuser=True)
         self.client.force_login(self.admin)
 
     def invite(self, email='invited@example.com'):
