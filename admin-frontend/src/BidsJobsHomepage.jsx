@@ -117,8 +117,8 @@ function Homepage({ navigate = (url) => window.location.assign(url) }) {
         title: "Status"
     },
     {
-        data: "bidAmount",
-        title: "Bid Amount",
+        data: "totalBid",
+        title: "Total Bid",
         defaultContent: "",
         render: (value, type) => {
             if (value === null || value === undefined || value === '') return type === 'display' ? '—' : '';

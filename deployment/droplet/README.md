@@ -28,10 +28,16 @@ The backend port is internal to Docker.
    backend derives invitation and password reset URLs from these hostnames.
 4. Set the SMTP relay credentials and a verified sender in `.env`. DigitalOcean
    blocks outbound SMTP ports 25, 465, and 587 on Droplets. The example uses
-   SendGrid with STARTTLS on 2525. Confirm your relay supports that port and your
-   Droplet's outbound firewall allows it.
+   Brevo with STARTTLS on 2525. In Brevo, authenticate your sending domain and
+   configure a sender. Under **Settings → SMTP & API → SMTP**, copy the SMTP
+   login into `EMAIL_HOST_USER` and generate an SMTP key for
+   `EMAIL_HOST_PASSWORD`. Set `DEFAULT_FROM_EMAIL` to the verified sender.
+   Keep the key in the Droplet's private `.env`.
+   For an existing deployment, apply the updated environment with
+   `docker compose up -d --wait backend`, then send an inspector invite to a
+   test mailbox and confirm it arrives.
    [DigitalOcean SMTP restrictions](https://docs.digitalocean.com/support/why-is-smtp-blocked/)
-   [SendGrid SMTP configuration](https://www.twilio.com/docs/sendgrid/for-developers/sending-email/integrating-with-the-smtp-api)
+   [Brevo SMTP configuration](https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP)
 
 ## Start the release
 
