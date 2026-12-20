@@ -1,6 +1,6 @@
 # Test admin and inspector together
 
-Branch: `integration/admin-inspector` merges `admin-frontend-changes` and `inspector-frontend`.
+This checkout is on `deploy/digitalocean-droplet`. See [README.md](README.md) for the current branch overview and [Droplet deployment](deployment/droplet/README.md) for production instructions.
 
 Open this folder in VS Code. In three terminals at the project root, run:
 
@@ -22,17 +22,17 @@ npm --prefix admin-frontend install
 .venv\Scripts\python.exe backend/manage.py migrate
 ```
 
-Use the existing local admin account (admin@email.com). Invite an inspector from the admin app, then register using the inspector app. With the default console email backend, invitation and password-reset emails print to the backend terminal.
+Use an active Django superuser account. This branch authorizes administrators by superuser permissions, not a fixed email. Invite an inspector from the admin app, then register using the inspector app. With the default console email backend, invitation and password-reset emails print to the backend terminal.
 
 Test: create and accept a bid, assign the job to a registered inspector, then confirm the inspector can see it and save inspection details.
 
-This separate Git worktree has its own SQLite database from the admin branch. It does not share the original checkout's database. The original checkout and local changes are unchanged.
+Each local checkout has its own SQLite database and media directory. The production Compose stack instead persists these under deployment/droplet/data/.
 
 ## Messaging and item quantities
 
 The Messaging tab on each app uses persisted conversations and live server events. Admins choose an inspector; inspectors can message only their administrator. Images and videos are private to that conversation. A retry uses the same delivery ID to avoid duplicate messages.
 
-New bids default Request Date to the local date and leave Value Date blank. Accepted bids seed one job row per appraised and non-appraised item. Item quantities must match the original bid before inspector submission. CSV import fills unused seeded rows instead of appending duplicate placeholders.
+New bids default Request Date to the local date and completion days to 5. The Add Bid UI derives Value Date using business days. Accepted bids seed one job row per appraised and non-appraised item. Item quantities must match the original bid before inspector submission. CSV import fills unused seeded rows instead of appending duplicate placeholders.
 
 ## Unread updates
 
@@ -61,6 +61,6 @@ Enable 2-Step Verification on the sending Google account and create an app passw
 
 ### Item photos
 
-Inspectors can use the camera button on an item to take a photo on supported mobile devices, or Attach photos to select existing images. Save the item to upload its photos. Each item supports up to 10 JPEG, PNG, GIF or WebP images, up to 10 MB each. The admin can open the same item in Items to view the gallery and open full-size images. Photos remain available after submission and completion; submitted items are read-only until changes are requested.
+Inspectors use Attach photos to select images. There is no dedicated camera button; the device picker may offer camera capture. Save the item to upload its photos. Each item supports up to 10 JPEG, PNG, GIF or WebP images, up to 10 MB each. The admin can open the same item in Items to view the gallery and open full-size images. Photos remain available after submission and completion; submitted items are read-only until changes are requested.
 
 Photo files are stored under the backend MEDIA_ROOT and served through authenticated, role-specific endpoints. Include this storage in deployment persistence and backups. Apply migrations with `.venv/Scripts/python.exe backend/manage.py migrate` on other checkouts.
